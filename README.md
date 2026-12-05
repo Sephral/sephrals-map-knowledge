@@ -12,6 +12,7 @@
 
 * **Draw what they know:** drag a rectangle or an ellipse, click the corners of a polygon, and the area is explored for your players. They see the map there in the remembered fog color, monsters stay hidden until real sight reaches them.
 * **A whole room with one click:** click into a room and the walls are its border, closed doors and windows included.
+* **Straight from the token:** two buttons in the Token HUD reveal the room or a circle around it, no tool change needed.
 * **For the right players:** reveal for everyone or only for the elf who knows the forest. Players who are offline get it on their next visit.
 * **Cover it again:** switch to hide, or hold Alt while you draw, and the players forget an area. Undo takes your last change back.
 * **See what they know:** a tint shows on your map what the chosen players do not know yet, for the whole group or one player.

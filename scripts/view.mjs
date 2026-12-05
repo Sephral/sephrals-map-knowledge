@@ -12,6 +12,7 @@ import {drawChange, knowledgeTexture, sharesFog} from "./fog.mjs";
 import {refreshPanel} from "./panel-app.mjs";
 import {MAX_PENDING, addPending, cycleUser, describePending, previewUser, viewUsers, wouldAffect}
   from "./view-logic.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** How often the view looks at the player's fog again while it is on, in milliseconds. */
@@ -153,6 +154,7 @@ export async function setViewAs(user) {
   }
   if ( id === viewAs ) return viewAs;
   if ( id && !viewAs ) countFeature(MODULE_ID, "viewShown");
+  if ( id ) tipUsed(MODULE_ID, "viewShown");
   if ( id && viewAs ) countFeature(MODULE_ID, "viewSwitched");
   viewAs = id;
   if ( id ) checkUser = "";

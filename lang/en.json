@@ -36,6 +36,18 @@
       "checkFirst": {
         "name": "Check before applying",
         "hint": "A finished shape waits until you apply it. Meanwhile your map shows what the player would know afterwards. Also a switch in the Map Knowledge window."
+      },
+      "hudButtons": {
+        "name": "Token HUD buttons",
+        "hint": "Two buttons in the Token HUD reveal the room or a circle around the token, with no tool change. Hold Alt to hide instead."
+      },
+      "hudRadius": {
+        "name": "Circle radius (grid squares)",
+        "hint": "How far the circle button of the Token HUD reaches."
+      },
+      "hudWalls": {
+        "name": "Circle stops at walls",
+        "hint": "The circle of the Token HUD does not reach through walls that block movement."
       }
     },
     "Controls": {
@@ -97,7 +109,9 @@
       "whole": "Whole Level",
       "region": "Region",
       "share": "Shared knowledge",
-      "api": "Macro"
+      "api": "Macro",
+      "hudRoom": "Room around a token",
+      "hudCircle": "Circle around a token"
     },
     "Action": {
       "reveal": "revealed",
@@ -224,8 +238,21 @@
         "tools": "The tools",
         "keys": "The keys",
         "hideConfirm": "Question: hide the whole Level",
-        "behavior": "Settings of the Region behavior"
+        "behavior": "Settings of the Region behavior",
+        "tips": "Tips \"Did you know?\""
       }
+    },
+    "Hud": {
+      "room": "Reveal the room around the token (Alt: hide)",
+      "circle": "Reveal a circle of {count} squares around the token (Alt: hide)"
+    },
+    "Tips": {
+      "hud": "Click the door or the target in a token's HUD to reveal its room or a circle around it. Alt hides instead.",
+      "room": "The room tool reveals a whole room up to its walls with one click.",
+      "polygon": "Click the corners with the polygon tool and close it with a double click. Good for caves and odd shapes.",
+      "share": "Give what one scout knows to the others: pick the player and press the share button in this window.",
+      "view": "View as a player shows the map the way one player knows it, without changing anything.",
+      "region": "A Region with the Map Knowledge behavior reveals an area as soon as a token walks in."
     }
   }
 }

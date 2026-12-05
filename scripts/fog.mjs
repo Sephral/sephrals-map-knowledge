@@ -351,6 +351,9 @@ export async function applyStored(op, userId, before = null) {
   const scene = game.scenes.get(op.scene);
   if ( !scene ) throw new Error(`Unknown scene ${op.scene}`);
   const doc = await storedExploration(op.scene, op.level, userId);
+  // Read before the write: the update changes the document in place, so reading it afterwards gives the new picture
+  // and the undo would restore the changed fog instead of the earlier one
+  const previous = doc?.explored ?? null;
   const area = textureFor(scene);
   const target = foundry.canvas.Canvas.getRenderTexture({clearColor: [0, 0, 0, 1], textureConfiguration: area.config});
   try {
@@ -365,7 +368,7 @@ export async function applyStored(op, userId, before = null) {
   } finally {
     target.destroy(true);
   }
-  return {before: (op.action === "undo") ? null : (doc?.explored ?? null)};
+  return {before: (op.action === "undo") ? null : previous};
 }
 
 /**

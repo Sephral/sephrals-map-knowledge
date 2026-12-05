@@ -7,11 +7,13 @@ import {MODULE_ID, players, setting, t} from "./config.mjs";
 import {fogApiReady, knowledgePicture, remembers, sharesFog, wholeShape} from "./fog.mjs";
 import {countResults, deliver, undoChange} from "./relay.mjs";
 import {LIMITS, targetIds} from "./shapes.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** Usage counters by what made a change. */
 const FEATURES = {rect: "revealed", ellipse: "revealed", polygon: "polygonUsed", room: "roomRevealed",
-  whole: "levelChanged", region: "regionTriggered", share: "shared", api: "revealed"};
+  whole: "levelChanged", region: "regionTriggered", share: "shared", api: "revealed", hudRoom: "hudRoom",
+  hudCircle: "hudCircle"};
 
 /**
  * The players a change from the tools or the window goes to: everyone or the chosen players, everyone with shared fog.
@@ -88,6 +90,7 @@ export async function changeShapes(shapes, {hide = false, scene = canvas.scene, 
     whole: kind === "whole"};
   const entry = await deliver(op, playersFor(scene, users), {kind});
   countFeature(MODULE_ID, hide ? "hidden" : (FEATURES[kind] ?? "revealed"));
+  tipUsed(MODULE_ID, FEATURES[kind] ?? "revealed");
   report(entry, {quiet});
   return entry;
 }
@@ -126,6 +129,7 @@ export async function shareKnowledge(fromUserId, users) {
   const entry = await deliver({action: "share", scene: scene.id, level, shapes: [], image, whole: true,
     from: fromUserId}, targets, {kind: "share"});
   countFeature(MODULE_ID, "shared");
+  tipUsed(MODULE_ID, "shared");
   report(entry);
   return entry;
 }

@@ -21,6 +21,9 @@ export const SETTINGS = {
     scope: "client", onChange: "overlay"},
   overlayOpacity: {type: Number, default: 0.6, scope: "client", range: {min: 0.2, max: 0.9, step: 0.05},
     onChange: "overlay"},
+  hudButtons: {type: Boolean, default: true, scope: "client"},
+  hudRadius: {type: Number, default: 6, scope: "client", range: {min: 1, max: 30, step: 1}},
+  hudWalls: {type: Boolean, default: true, scope: "client"},
   notifyPlayers: {type: Boolean, default: false},
   checkFirst: {type: Boolean, default: false, scope: "client", onChange: "check"}
 };

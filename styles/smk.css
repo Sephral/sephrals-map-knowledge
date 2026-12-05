@@ -430,3 +430,24 @@
 .smk-app input[type="checkbox"]:checked::after {
   opacity: 1;
 }
+
+/* Token HUD buttons: reveal the room or a circle around the token */
+.smk-hud-button i {
+  pointer-events: none;
+}
+
+/* The tip line in the narrow window: the text gets the full width, its buttons sit on their own line below */
+.smk-panel .sephral-tip {
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+
+.smk-panel .sephral-tip .sephral-tip-body {
+  flex: 1 1 0;
+  min-width: 14em;
+}
+
+.smk-panel .sephral-tip .sephral-tip-actions {
+  flex: 1 0 100%;
+  justify-content: flex-end;
+}

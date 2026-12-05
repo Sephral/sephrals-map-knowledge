@@ -23,6 +23,21 @@ Pick *Map Knowledge* in the scene controls. The window opens next to it (see the
 
 A preview shows the shape while you draw it, green for reveal and red for hide.
 
+## Reveal from the token
+
+No tool change needed: select a token and open its Token HUD (right click). The right column has two more buttons, for the GM only.
+
+| Button | What it does |
+| --- | --- |
+| Door | Reveals the room around the token, the same room as the room tool finds from the token's center |
+| Target | Reveals a circle around the token. The radius is a setting, 6 grid squares by default. By default walls that block movement cut the circle, so it does not reach into the next room |
+
+Both go to the chosen players of the window, like the tools. Holding Alt while you click hides instead (or reveals, when the hide mode is on). With several tokens selected, open the HUD of one of them: the button works around every selected token in one change, so one undo takes all of it back. With *Check before applying* the change waits like any other. The history shows the change as *Room around a token* or *Circle around a token*. Macros call the same thing with `api.revealAround("room" or "circle", tokens, {hide})`.
+
+## Tips
+
+The window of the tools shows one short tip at a time about a feature you have not used yet, with *Show me* where the feature can be pointed at. The next tip, hiding a tip for good and *No tips* are on the line. The setting *Show tips* turns them off on this device. What you used is kept in your browser only.
+
 ## The window
 
 * **Reveal and Hide:** what the tools do.
@@ -82,6 +97,10 @@ The active GM must be online for the behavior to work.
 | Module language | Follow Foundry, Deutsch or English, on this device |
 | Look | Signature (warm paper) or Foundry (dark) for the window |
 | Open the window with the tools | Opens the window whenever you pick the tools |
+| Token HUD buttons | Shows the room and circle buttons in the Token HUD (on by default, on this device) |
+| Circle radius (grid squares) | How far the circle button reaches, 1 to 30, 6 by default (on this device) |
+| Circle stops at walls | The circle does not reach through walls that block movement (on by default, on this device) |
+| Show tips | The tip line in the window (on by default, on this device) |
 | Tint of unknown areas | Color of the view of what players know |
 | Strength of the tint | How strongly it covers |
 | Tell players about changes | Players get a short notice when you reveal or hide areas for them (off by default) |
@@ -133,6 +152,7 @@ Map Knowledge keeps nothing of its own in the world. What a player knows is Foun
 | `revealRegion(region, options)` | Reveals the area of a Region, `{hide: true}` hides it |
 | `revealLevel(options)`, `hideLevel(options)` | The whole viewed Level. Option `users` |
 | `share(fromUserId, users)` | Gives players what another player knows of the viewed Level |
+| `revealAround(kind, tokens, options)` | What the Token HUD buttons do: `"room"` or `"circle"` around the tokens (the selected ones by default). Option `hide` |
 | `undo()` | Takes the last change back |
 | `knows(point, {user, scene, level})` | Whether a user knows a point. Players may ask about themselves |
 | `shapes.rect(a, b)`, `shapes.ellipse(a, b)`, `shapes.polygon(points)` | Shapes from corners or points, with `{square}` or `{circle}` as third argument for the first two |
@@ -158,8 +178,8 @@ The module can take part in a small usage report shared by all of Sephral’s mo
 With the GM’s consent only the active GM’s browser counts, and it sends at most one report a day. The counts are kept in a hidden world setting, so all browsers and computers of the GM count together, and turning the statistics off deletes them. A copy of a world gets its own world ID. The question lists everything the report contains, from the Foundry version to a random world ID. For Map Knowledge it holds:
 
 * on how many of the last 30 days the module was used
-* how often the GM reveals, hides, uses the polygon and the room tool, changes a whole Level, shares a player’s knowledge, takes a change back, shows what the players know, and how often a Region triggers, how often the player view is turned on and switched, and how often a checked change is applied or discarded
-* the settings *Look*, *Open the window with the tools*, *Tell players about changes* and *Check before applying* (only the chosen option)
+* how often the GM reveals, hides, uses the polygon and the room tool, uses the Token HUD buttons for a room or a circle, changes a whole Level, shares a player’s knowledge, takes a change back, shows what the players know, and how often a Region triggers, how often the player view is turned on and switched, and how often a checked change is applied or discarded
+* the settings *Look*, *Open the window with the tools*, *Tell players about changes*, *Check before applying*, *Token HUD buttons*, *Circle radius* and *Circle stops at walls* (only the chosen option)
 * where errors occur in the module code: file, line, error type and whether the error arose in the module itself, in Foundry, in the game system or in another module, never the error message or the name of another module
 
 No names, notes, pictures or other content of the world are sent.

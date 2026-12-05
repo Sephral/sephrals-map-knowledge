@@ -6,6 +6,7 @@ import {BEHAVIOR_TYPE, MODULE_ID, esc, setting, t} from "./config.mjs";
 import {PanelApp, describeChange} from "./panel-app.mjs";
 import {fillBar} from "./view.mjs";
 import {KEYS, TOOLS, barModels, panelSource, sampleHistory} from "./sample-data.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {markSample, openSampleDialog, openSampleHtml, sampleActions, sampleId, sampleText} from "./samples.mjs";
 
 /** The window with the tools over made-up data. Its buttons and switches change nothing. */
@@ -144,6 +145,7 @@ export function sampleWindows() {
   html("tools", "tools", toolsBody, 520);
   html("keys", "tools", keysBody, 380);
   html("behavior", "behavior", behaviorBody, 540);
+  html("tips", "tools", () => themed(tipListHtml(MODULE_ID)), 520);
   entries.push({id: "hideConfirm", group: group("questions"), label: label("hideConfirm"),
     open: () => openSampleDialog({moduleId: MODULE_ID, id: "hideConfirm", title: t("SMK.Panel.hideWhole"),
       content: `<p>${esc(t("SMK.Panel.hideWholeConfirm"))}</p>`,

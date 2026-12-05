@@ -8,13 +8,14 @@ import {blocker, changeWholeLevel, playerRows, shareKnowledge, undoLast} from ".
 import {sharesFog} from "./fog.mjs";
 import {hideMode, setHideMode} from "./layer.mjs";
 import {changes, countResults} from "./relay.mjs";
+import {renderTip} from "./tips.mjs";
 import {setViewAs, viewingAs} from "./view.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
 
 /** Labels of the kinds of changes. */
 export const KIND_LABELS = {rect: "SMK.Kind.rect", ellipse: "SMK.Kind.ellipse", polygon: "SMK.Kind.polygon",
-  room: "SMK.Kind.room", whole: "SMK.Kind.whole", region: "SMK.Kind.region", share: "SMK.Kind.share",
+  room: "SMK.Kind.room", hudRoom: "SMK.Kind.hudRoom", hudCircle: "SMK.Kind.hudCircle", whole: "SMK.Kind.whole", region: "SMK.Kind.region", share: "SMK.Kind.share",
   api: "SMK.Kind.api"};
 
 /**
@@ -144,6 +145,7 @@ export class PanelApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     this.element.dataset.smkTheme = setting("theme");
     const root = this.element;
+    renderTip(root.querySelector(".smk-shell"), MODULE_ID, {app: this});
     for ( const input of root.querySelectorAll("input[name=targetAll]") ) {
       input.addEventListener("change", () => game.settings.set(MODULE_ID, "targetAll", input.value === "all"));
     }

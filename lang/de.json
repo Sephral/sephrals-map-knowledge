@@ -36,6 +36,18 @@
       "checkFirst": {
         "name": "Vor dem Anwenden prüfen",
         "hint": "Eine fertige Form wartet, bis du sie anwendest. Bis dahin zeigt deine Karte, was der Spieler danach wüsste. Auch ein Schalter im Fenster von Kartenwissen."
+      },
+      "hudButtons": {
+        "name": "Schaltflächen im Token-HUD",
+        "hint": "Zwei Schaltflächen im Token-HUD decken den Raum oder einen Umkreis um das Token auf, ohne Werkzeugwechsel. Mit Alt wird verdeckt."
+      },
+      "hudRadius": {
+        "name": "Radius des Umkreises (Felder)",
+        "hint": "Wie weit die Umkreis-Schaltfläche im Token-HUD reicht."
+      },
+      "hudWalls": {
+        "name": "Umkreis endet an Wänden",
+        "hint": "Der Umkreis aus dem Token-HUD reicht nicht durch Wände, die Bewegung blockieren."
       }
     },
     "Controls": {
@@ -97,7 +109,9 @@
       "whole": "Ganze Ebene",
       "region": "Region",
       "share": "Geteiltes Wissen",
-      "api": "Makro"
+      "api": "Makro",
+      "hudRoom": "Raum um ein Token",
+      "hudCircle": "Umkreis um ein Token"
     },
     "Action": {
       "reveal": "aufgedeckt",
@@ -224,8 +238,21 @@
         "tools": "Die Werkzeuge",
         "keys": "Die Tasten",
         "hideConfirm": "Rückfrage: ganze Ebene verbergen",
-        "behavior": "Einstellungen des Regionsverhaltens"
+        "behavior": "Einstellungen des Regionsverhaltens",
+        "tips": "Tipps „Wusstest du?“"
       }
+    },
+    "Hud": {
+      "room": "Raum um das Token aufdecken (Alt: verdecken)",
+      "circle": "Umkreis von {count} Feldern um das Token aufdecken (Alt: verdecken)"
+    },
+    "Tips": {
+      "hud": "Klicke im Token-HUD auf die Tür oder das Ziel, dann wird der Raum oder ein Umkreis aufgedeckt. Alt verdeckt.",
+      "room": "Das Raum-Werkzeug deckt mit einem Klick einen ganzen Raum bis zu seinen Wänden auf.",
+      "polygon": "Klicke mit dem Vieleck-Werkzeug die Ecken an und schließe es mit einem Doppelklick. Gut für Höhlen und schiefe Räume.",
+      "share": "Gib das Wissen eines Spähers an die anderen weiter: Spieler wählen und hier auf die Schaltfläche zum Teilen klicken.",
+      "view": "Die Ansicht als Spieler zeigt die Karte so, wie ein Spieler sie kennt, ohne etwas zu ändern.",
+      "region": "Eine Region mit dem Verhalten Kartenwissen deckt ein Gebiet auf, sobald ein Token hineinläuft."
     }
   }
 }

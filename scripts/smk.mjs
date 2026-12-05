@@ -14,6 +14,8 @@ import {changeLanguage, registerSettings} from "./settings.mjs";
 import {cleanShape, ellipseShape, polygonShape, rectShape} from "./shapes.mjs";
 import {startTranslatorRefresh} from "./translator-refresh.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
+import {registerTips} from "./tips.mjs";
+import {onRenderTokenHUD, revealAround} from "./token-reveal.mjs";
 import {registerUsage} from "./usage.mjs";
 import {applyPending, discardPending, onCanvasReady, onCheckChanged, onTearDown, pendingChanges, refreshViewLater,
   refreshViewSoon, setViewAs, viewNext, viewState, viewingAs} from "./view.mjs";
@@ -24,6 +26,7 @@ const overlayLater = foundry.utils.debounce(() => canvas[LAYER]?.refreshOverlay(
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, tipList());
   CONFIG.Canvas.layers[LAYER] = {layerClass: MapKnowledgeLayer, group: "interface"};
   registerBehavior();
   registerSettings({
@@ -45,8 +48,8 @@ Hooks.once("init", () => {
   registerUsage(MODULE_ID, {
     features: ["revealed", "hidden", "polygonUsed", "roomRevealed", "levelChanged", "shared", "undone",
       "overlayShown", "regionTriggered", "viewShown", "viewSwitched", "previewApplied",
-      "previewDiscarded"],
-    settings: ["theme", "openPanel", "notifyPlayers", "checkFirst"]
+      "previewDiscarded", "hudRoom", "hudCircle"],
+    settings: ["theme", "openPanel", "notifyPlayers", "checkFirst", "hudButtons", "hudRadius", "hudWalls"]
   });
   registerKeys();
   registerDebug(() => ({
@@ -76,6 +79,12 @@ Hooks.once("init", () => {
     revealLevel: (options = {}) => changeWholeLevel({...options, hide: false}),
     /** Hide the whole viewed Level (GM). Options: {users}. */
     hideLevel: (options = {}) => changeWholeLevel({...options, hide: true}),
+    /**
+     * Reveal the room ("room") or a circle ("circle", the radius setting) around tokens (GM), what the Token HUD
+     * buttons do. Tokens: placeables, the selected ones by default. Options: {hide}.
+     */
+    revealAround: (kind = "room", tokens = canvas.tokens?.controlled ?? [], options = {}) =>
+      revealAround((kind === "circle") ? "hudCircle" : "hudRoom", tokens, options),
     /** Give players what another player knows of the viewed scene and Level (GM). */
     share: (fromUserId, users) => shareKnowledge(fromUserId, users),
     /** Take the newest change back (GM). */
@@ -117,6 +126,22 @@ Hooks.once("init", () => {
   };
 });
 
+/**
+ * The tips "Did you know?" in the window of the tools: features that are easy to miss.
+ * @returns {object[]}
+ */
+function tipList() {
+  const tool = name => () => ui.controls?.activate({control: LAYER, tool: name});
+  return [
+    {key: "hudRoom", text: "SMK.Tips.hud", gm: true, player: false},
+    {key: "roomRevealed", text: "SMK.Tips.room", player: false, show: tool("room")},
+    {key: "polygonUsed", text: "SMK.Tips.polygon", player: false, show: tool("polygon")},
+    {key: "shared", text: "SMK.Tips.share", player: false, highlight: "[data-action='share']"},
+    {key: "viewShown", text: "SMK.Tips.view", player: false, highlight: ".smk-viewers"},
+    {key: "regionTriggered", text: "SMK.Tips.region", player: false}
+  ];
+}
+
 /** Applying a fixed module language loads its file; the rest of "ready" waits for it. */
 let languageReady = Promise.resolve();
 
@@ -140,6 +165,7 @@ Hooks.on("canvasReady", () => {
   overlaySoon();
   onCanvasReady();
 });
+Hooks.on("renderTokenHUD", onRenderTokenHUD);
 Hooks.on("canvasTearDown", () => onTearDown());
 for ( const hook of ["userConnected", "createUser", "updateUser", "deleteUser"] ) Hooks.on(hook, () => refreshPanel());
 Hooks.on("updateToken", (token, changed) => {
