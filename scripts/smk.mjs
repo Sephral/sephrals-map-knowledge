@@ -3,6 +3,7 @@ import {changeShapes, changeWholeLevel, chosenPlayers, shareKnowledge, undoLast}
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {knowsPoint, snapshotCount} from "./fog.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {MapKnowledgeLayer, hideMode, setHideMode} from "./layer.mjs";
@@ -26,6 +27,7 @@ const overlayLater = foundry.utils.debounce(() => canvas[LAYER]?.refreshOverlay(
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{control: `${LAYER}.panel`, title: "SMK.Panel.title", category: "scene", order: 35}]});
   registerTips(MODULE_ID, tipList());
   CONFIG.Canvas.layers[LAYER] = {layerClass: MapKnowledgeLayer, group: "interface"};
   registerBehavior();
